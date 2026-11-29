@@ -1,0 +1,33 @@
+2026-11-29 10:28:17 | INFO | Scraping job started.
+2026-11-29 10:28:20 | INFO | Chrome browser initialized successfully.
+2026-11-29 10:28:23 | INFO | Target website loaded successfully.
+2026-11-29 10:28:32 | INFO | Scraping job done successfully.
+2026-11-29 10:28:34 | INFO | Broswer resouces released successfully.
+2026-11-29 10:42:20 | INFO | Scraping job started.
+2026-11-29 10:42:22 | INFO | Chrome browser initialized successfully.
+2026-11-29 10:42:26 | INFO | Target website loaded successfully.
+2026-11-29 10:42:27 | INFO | Exported 20 books successfully.
+2026-11-29 10:42:27 | INFO | Exported 20 books successfully.
+2026-11-29 10:42:30 | INFO | Exported 40 books successfully.
+2026-11-29 10:42:30 | INFO | Exported 40 books successfully.
+2026-11-29 10:42:34 | INFO | Exported 60 books successfully.
+2026-11-29 10:42:34 | INFO | Exported 60 books successfully.
+2026-11-29 10:42:34 | INFO | Scraping job done successfully.
+2026-11-29 10:42:34 | INFO | Valid records: 60
+2026-11-29 10:42:34 | INFO | Invalid_records: 0
+2026-11-29 10:42:34 | INFO | Length of all books: 60
+2026-11-29 10:42:37 | INFO | Broswer resources released successfully.
+2026-11-29 10:52:26 | INFO | Scraping job started.
+2026-11-29 10:52:28 | INFO | Chrome browser initialized successfully.
+2026-11-29 10:52:34 | INFO | Target website loaded successfully.
+2026-11-29 10:52:35 | INFO | Exported 20 books to csv_books.csv successfully.
+2026-11-29 10:52:35 | INFO | Exported 20 books to json_books.json successfully.
+2026-11-29 10:52:38 | INFO | Exported 40 books to csv_books.csv successfully.
+2026-11-29 10:52:38 | INFO | Exported 40 books to json_books.json successfully.
+2026-11-29 10:52:41 | INFO | Exported 60 books to csv_books.csv successfully.
+2026-11-29 10:52:41 | INFO | Exported 60 books to json_books.json successfully.
+2026-11-29 10:52:41 | INFO | Scraping job done successfully.
+2026-11-29 10:52:41 | INFO | Valid records: 60
+2026-11-29 10:52:41 | INFO | Invalid_records: 0
+2026-11-29 10:52:41 | INFO | Length of all books: 60
+2026-11-29 10:52:43 | INFO | Broswer resources released successfully.

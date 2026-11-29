@@ -5,9 +5,19 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import NoSuchElementException
 from selenium.common.exceptions import StaleElementReferenceException
+from selenium.common.exceptions import WebDriverException
 import csv
 import json
-driver = webdriver.Chrome()
+import logging
+logging.basicConfig(
+    level= logging.INFO,
+    filename= "scraper.log",
+    filemode= "a",
+    encoding= "utf-8",
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S"
+)
+
 def extract_book_data(book):      
     title = book.find_element(By.CSS_SELECTOR,"h3 a").get_attribute("title") or ""
     price = book.find_element(By.CSS_SELECTOR,".product_price p").text.strip()
@@ -42,24 +52,30 @@ def save_to_csv(all_books,filename):
             )
         writer.writeheader()
         writer.writerows(all_books)
-    print(f"Exported {len(all_books)} books successfully.")
+    logging.info(f"Exported {len(all_books)} books to {filename} successfully.")
 def save_to_json(all_books,filename):
     with open(filename,"w",encoding= "utf-8") as file:
          json.dump(all_books,file,indent=4,ensure_ascii=False)
-    print(f"Exported {len(all_books)} books successfully.")
+    logging.info(f"Exported {len(all_books)} books to {filename} successfully.")
 all_books = []
 valid_records = 0
 invalid_records = 0
 page_count = 0
+driver = None
 try:
+    logging.info("Scraping job started.")
+    driver = webdriver.Chrome()
+    logging.info("Chrome browser initialized successfully.")
     driver.get("https://books.toscrape.com/catalogue/page-1.html")
+    logging.info("Target website loaded successfully.")
     wait = WebDriverWait(driver,10)
     while True:
         books = wait.until(
         EC.presence_of_all_elements_located((By.CSS_SELECTOR,"article.product_pod"))
         )   
         for index in range(len(books)):
-            for attempt in range(3):                 
+            for attempt in range(3):  
+                logging.debug(f"Page {page_count+1}, Book {index+1}, Attempt {attempt+1}")               
                 try:
                     books = driver.find_elements(
                         By.CSS_SELECTOR, "article.product_pod"
@@ -70,35 +86,39 @@ try:
                         valid_records += 1
                         all_books.append(book_info)
                     else:
-                        print(f"Invalid: {book_info}")
+                        logging.warning(f"Invalid: {book_info}")
                         invalid_records += 1
                     break
                 except NoSuchElementException as e:
                     invalid_records += 1
-                    print(f"Specified element does not exists in web-page.{e}")
+                    logging.error(f"Specified element does not exists in web-page.{e}")
                     break
                 except StaleElementReferenceException:
-                    print(f"Retry attempt {attempt +1 } failed.")                   
+                    logging.warning(f"Page {page_count + 1}, Book {index +1}, Stale element on attempt {attempt +1 }.")                   
             else:
-                print(f"Book {index + 1} failed after 3 attempts.")
+                logging.error(f"Book {index + 1} failed after 3 attempts.")
                 invalid_records += 1
         save_to_csv(all_books,"csv_books.csv")
         save_to_json(all_books,"json_books.json")
         page_count +=1
         if page_count >= 3:
-            print("Scraping job done successfully!")
+            logging.info("Scraping job done successfully.")
             break        
         if not go_to_next_page(driver,wait):
                 break
-    print(f"Valid records: {valid_records}")
-    print(f"Invalid_records: {invalid_records}")
-    print(f"Length of all books: {len(all_books)}")
+    logging.info(f"Valid records: {valid_records}")
+    logging.info(f"Invalid_records: {invalid_records}")
+    logging.info(f"Length of all books: {len(all_books)}")
 
 except TimeoutException as e:
-    print(f"Scraping timed out: {e}")
+    logging.error(f"Scraping timed out: {e}")
     if all_books:
         save_to_csv(all_books,"csv_books.csv")
         save_to_json(all_books,"json_books.json")
-        print("Collected records successfully recovered and saved..")
+        logging.info("Collected records successfully recovered and saved..")
+except WebDriverException as e:
+    logging.critical(f"Web driver failure: {e}")
 finally:
-    driver.quit()
+    if driver is not None:
+        driver.quit()
+        logging.info("Browser resources released successfully.")
